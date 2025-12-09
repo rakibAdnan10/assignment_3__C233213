@@ -30,20 +30,20 @@ const Navigation = () => {
   const getLinkClass = ({ isActive }) =>
     isActive
       ? "text-indigo-600 font-semibold px-3 py-2 rounded-md text-sm transition-colors"
-      : "text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 font-medium px-3 py-2 rounded-md text-sm transition-colors";
+      : "text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 font-medium px-3 py-2 rounded-md text-sm transition-colors";
 
   return (
-    <nav className="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <nav className="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
             <NavLink to="/" className="flex items-center gap-2">
               <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">M</span>
+                <span className="text-white font-bold text-xl">S</span>
               </div>
               <span className="text-xl font-bold text-slate-900 tracking-tight">
-                myproject
+                shoshopr
               </span>
             </NavLink>
           </div>
@@ -65,12 +65,12 @@ const Navigation = () => {
                     <NavLink to="/dashboard">
                     <img
                       src={user.photoURL}
-                      className="w-8 h-8 rounded-full border"
+                      className="w-8 h-8 rounded-full border border-slate-300"
                       referrerPolicy="no-referrer"
                     />
                     </NavLink>
                   ) : (
-                    <div className="w-8 h-8 bg-indigo-200 text-indigo-700 rounded-full flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold text-sm">
                       {user.displayName?.charAt(0) || "U"}
                     </div>
                   )}
@@ -78,14 +78,14 @@ const Navigation = () => {
 
                 <button
                   onClick={logout}
-                  className="px-4 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition"
+                  className="px-4 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition shadow-md"
                 >
                   Logout
                 </button>
               </div>
             ) : (
               <NavLink to="/login">
-                <button className="ml-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition">
+                <button className="ml-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition shadow-md">
                   Sign In
                 </button>
               </NavLink>
@@ -114,7 +114,7 @@ const Navigation = () => {
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100">
+        <div className="md:hidden bg-white border-t border-slate-100 shadow-lg">
           <div className="px-2 py-3 space-y-1">
             {navLinks.map((link) => (
               <NavLink
@@ -134,7 +134,7 @@ const Navigation = () => {
                   logout();
                   setIsOpen(false);
                 }}
-                className="block w-full text-center px-5 py-3 rounded-md mt-3 bg-red-600 text-white font-medium"
+                className="block w-full text-center px-5 py-3 rounded-md mt-3 bg-red-600 text-white font-medium shadow-md"
               >
                 Logout
               </button>
@@ -142,7 +142,7 @@ const Navigation = () => {
               <NavLink
                 to="/login"
                 onClick={() => setIsOpen(false)}
-                className="block w-full text-center px-5 py-3 rounded-md mt-3 bg-indigo-600 text-white font-medium"
+                className="block w-full text-center px-5 py-3 rounded-md mt-3 bg-indigo-600 text-white font-medium shadow-md"
               >
                 Sign In
               </NavLink>
