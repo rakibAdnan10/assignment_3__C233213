@@ -12,7 +12,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import Navigation from "../Navigation/Navigation";
 import Footer from "../../Footer/Footer";
-import { Mail, Lock, User } from 'lucide-react'; // Importing Lucide icons
+import { Mail, Lock } from 'lucide-react'; // Importing Lucide icons
 
 /**
  * Login component to handle user authentication.
@@ -83,9 +83,9 @@ const Login = () => {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen flex justify-center items-center bg-cyan-50 px-4 font-sans text-gray-900">
-        <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border border-gray-100 animate-fadeIn">
-          <h2 className="text-3xl font-bold mb-8 text-center text-gray-900 animate-slideInUp delay-100">
+      <div className="min-h-screen flex justify-center items-center bg-slate-50 px-4 font-sans text-slate-900">
+        <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border border-slate-100 animate-fadeIn">
+          <h2 className="text-3xl font-bold mb-8 text-center text-slate-900 animate-slideInUp delay-100">
             Sign In to shoshopr
           </h2>
 
@@ -94,7 +94,7 @@ const Login = () => {
           {/* GOOGLE SIGN-IN */}
           <button
             onClick={handleGoogleSignIn}
-            className="w-full py-3 mb-4 rounded-lg border border-gray-300 bg-white hover:bg-gray-100 flex items-center justify-center gap-3 transition-all duration-200 shadow-sm"
+            className="w-full py-3 mb-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 flex items-center justify-center gap-3 transition-all duration-200 shadow-sm"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
@@ -120,7 +120,7 @@ const Login = () => {
           {/* GITHUB SIGN-IN */}
           <button
             onClick={handleGithubSignIn}
-            className="w-full flex items-center justify-center gap-2 bg-gray-900 text-white py-3 rounded-lg shadow-md hover:bg-gray-800 active:scale-95 transition-all mb-6"
+            className="w-full flex items-center justify-center gap-2 bg-slate-900 text-white py-3 rounded-lg shadow-md hover:bg-slate-800 active:scale-95 transition-all mb-6"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path
@@ -138,35 +138,35 @@ const Login = () => {
             Sign in with GitHub
           </button>
 
-          <div className="text-center my-6 text-gray-500 font-medium">OR</div>
+          <div className="text-center my-6 text-slate-500 font-medium">OR</div>
 
           {/* EMAIL LOGIN FORM */}
           <form onSubmit={handleEmailLogin} className="space-y-5">
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
               <input
                 name="email"
                 type="email"
                 placeholder="Email"
                 required
-                className="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+                className="w-full p-3 pl-10 border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition-all"
               />
             </div>
 
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
               <input
                 name="password"
                 type="password"
                 placeholder="Password"
                 required
-                className="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+                className="w-full p-3 pl-10 border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition-all"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-all shadow-md"
+              className="w-full py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-all shadow-md"
             >
               Sign In
             </button>
@@ -175,17 +175,17 @@ const Login = () => {
           {/* FORGOT PASSWORD */}
           <p
             onClick={handleResetPassword}
-            className="text-cyan-600 mt-6 text-center cursor-pointer hover:text-cyan-800 text-sm"
+            className="text-emerald-600 mt-6 text-center cursor-pointer hover:text-emerald-800 text-sm"
           >
             Forgot Password?
           </p>
 
           {/* CREATE ACCOUNT */}
-          <p className="text-center mt-4 text-gray-600 text-sm">
+          <p className="text-center mt-4 text-slate-600 text-sm">
             Don't have an account?{" "}
             <Link
               to="/register"
-              className="text-cyan-600 hover:text-cyan-800 font-medium"
+              className="text-emerald-600 hover:text-emerald-800 font-medium"
             >
               Create one
             </Link>

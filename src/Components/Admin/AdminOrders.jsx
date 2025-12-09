@@ -81,7 +81,7 @@ const AdminOrders = () => {
       setOrders(ordersList);
       setLoading(false);
     } catch (err) {
-      console.error(err);
+      console.error("Error fetching orders:", err);
       setError("Failed to load orders. Check console for permissions error.");
       setLoading(false);
     }
@@ -122,7 +122,7 @@ const AdminOrders = () => {
       case "Pending":
         return "bg-amber-100 text-amber-700 border-amber-200";
       default:
-        return "bg-gray-100 text-gray-600";
+        return "bg-slate-100 text-slate-600";
     }
   };
 
@@ -131,10 +131,10 @@ const AdminOrders = () => {
     return (
       <>
         <Navigation />
-        <div className="min-h-screen flex items-center justify-center bg-cyan-50">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50">
           <div className="text-center">
-            <div className="w-12 h-12 border-4 border-cyan-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-500">Verifying Admin Access...</p>
+            <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p className="text-slate-500">Verifying Admin Access...</p>
           </div>
         </div>
         <Footer />
@@ -147,7 +147,7 @@ const AdminOrders = () => {
     return (
       <>
         <Navigation />
-        <div className="min-h-screen flex items-center justify-center bg-cyan-50">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50">
           <p className="text-red-500 font-bold">{error}</p>
         </div>
         <Footer />
@@ -159,15 +159,15 @@ const AdminOrders = () => {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-cyan-50 p-6 sm:p-10 font-sans text-gray-900">
+      <div className="min-h-screen bg-slate-50 p-6 sm:p-10 font-sans text-slate-900">
         <div className="max-w-6xl mx-auto mb-8 flex flex-col sm:flex-row justify-between items-center animate-fadeIn">
           <div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-1">
+            <h1 className="text-4xl font-bold text-slate-800 mb-1">
               Admin Dashboard
             </h1>
-            <p className="text-gray-500 text-lg">Welcome back, Admin.</p>
+            <p className="text-slate-500 text-lg">Welcome back, Admin.</p>
           </div>
-          <div className="bg-cyan-600 text-white px-5 py-2 rounded-lg font-bold text-lg mt-4 sm:mt-0">
+          <div className="bg-emerald-600 text-white px-5 py-2 rounded-lg font-bold text-lg mt-4 sm:mt-0">
             {orders.length} Orders
           </div>
         </div>
@@ -176,16 +176,16 @@ const AdminOrders = () => {
           {orders.map((order, index) => (
             <div
               key={order.docId}
-              className={`bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden flex flex-col animate-slideInUp`}
+              className={`bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden flex flex-col animate-slideInUp`}
               style={{ animationDelay: `${100 + index * 100}ms` }}
             >
               {/* Header */}
-              <div className="p-5 border-b border-gray-100 flex justify-between items-start bg-gray-50/50">
+              <div className="p-5 border-b border-slate-100 flex justify-between items-start bg-slate-50/50">
                 <div>
-                  <p className="text-xs font-bold text-gray-400 uppercase">
+                  <p className="text-xs font-bold text-slate-400 uppercase">
                     Order ID
                   </p>
-                  <p className="text-sm font-mono font-semibold text-gray-700">
+                  <p className="text-sm font-mono font-semibold text-slate-700">
                     {order.id}
                   </p>
                 </div>
@@ -211,54 +211,54 @@ const AdminOrders = () => {
 
                   {updatingId === order.docId && (
                     <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-70 rounded-full">
-                      <Loader2 className="w-4 h-4 text-cyan-500 animate-spin" />
+                      <Loader2 className="w-4 h-4 text-emerald-500 animate-spin" />
                     </div>
                   )}
                 </div>
               </div>
 
               {/* Product Image & Title */}
-              <div className="p-5 border-b border-gray-100 flex items-center gap-4">
+              <div className="p-5 border-b border-slate-100 flex items-center gap-4">
                 <img
                   src={order.items[0]?.image}
                   alt={order.items[0]?.productTitle}
-                  className="w-16 h-16 object-contain rounded-lg border border-gray-200 p-1 bg-white"
+                  className="w-16 h-16 object-contain rounded-lg border border-slate-200 p-1 bg-white"
                 />
-                <p className="font-semibold text-gray-800">
+                <p className="font-semibold text-slate-800">
                   {order.items[0]?.productTitle || "Product Not Found"}
                 </p>
               </div>
 
               {/* Customer Section */}
               <div className="p-5 space-y-4 bg-white">
-                <h3 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
-                  <User className="w-5 h-5 text-cyan-500" />
+                <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                  <User className="w-5 h-5 text-emerald-500" />
                   Customer Information
                 </h3>
 
-                <div className="space-y-2 text-sm text-gray-600">
+                <div className="space-y-2 text-sm text-slate-600">
                   <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-cyan-500" />
+                    <User className="w-4 h-4 text-emerald-500" />
                     <span className="font-medium">
                       {order.customerName || "Unknown User"}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-cyan-500" />
+                    <Phone className="w-4 h-4 text-emerald-500" />
                     <span className="font-medium">
                       {order.phone || "No phone provided"}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-cyan-500" />
+                    <Mail className="w-4 h-4 text-emerald-500" />
                     <span>{order.email || "No email"}</span>
                   </div>
                 </div>
 
                 {/* Address Section */}
-                <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                <div className="text-sm text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-cyan-500 mt-1" />
+                    <MapPin className="w-4 h-4 text-emerald-500 mt-1" />
                     <span>{order.address || "No address provided"}</span>
                   </div>
                   {order.address_url &&
@@ -267,7 +267,7 @@ const AdminOrders = () => {
                       href={order.address_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-cyan-600 underline font-medium hover:text-cyan-800 transition text-xs ml-6"
+                      className="text-emerald-600 underline font-medium hover:text-emerald-800 transition text-xs ml-6"
                     >
                       View on Map
                     </a>
@@ -280,13 +280,13 @@ const AdminOrders = () => {
               </div>
 
               {/* Footer */}
-              <div className="mt-auto bg-gray-50 p-5 border-t border-gray-100 flex justify-between items-center">
-                <div className="flex items-center gap-2 text-xs text-gray-400">
+              <div className="mt-auto bg-slate-50 p-5 border-t border-slate-100 flex justify-between items-center">
+                <div className="flex items-center gap-2 text-xs text-slate-400">
                   <Clock className="w-3 h-3" />
                   {new Date(order.date).toLocaleDateString()}
                 </div>
 
-                <div className="flex items-center gap-1 text-lg font-bold text-gray-800">
+                <div className="flex items-center gap-1 text-lg font-bold text-slate-800">
                   <DollarSign className="w-5 h-5 text-green-600" />
                   {order.total.toFixed(2)}
                 </div>

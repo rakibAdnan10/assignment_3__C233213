@@ -5,7 +5,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import Navigation from "../Navigation/Navigation";
 import Footer from "../../Footer/Footer";
-import { MapPin, Phone, User } from 'lucide-react'; // Importing Lucide icons
+import { MapPin, Phone, User, ShoppingBag } from 'lucide-react'; // Importing Lucide icons
 
 const Order = () => {
   const navigate = useNavigate();
@@ -75,20 +75,20 @@ const Order = () => {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-cyan-50 py-12 px-4 sm:px-6 lg:px-8 font-sans text-gray-900">
+      <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 font-sans text-slate-900">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 text-center animate-fadeIn">
-            <h1 className="text-4xl font-extrabold text-gray-900 sm:text-5xl mb-4 animate-slideInUp delay-100">
+            <h1 className="text-4xl font-extrabold text-slate-900 sm:text-5xl mb-4 animate-slideInUp delay-100">
               Complete Your Order
             </h1>
-            <p className="mt-2 text-xl text-gray-700 animate-slideInUp delay-200">Secure and fast checkout process.</p>
+            <p className="mt-2 text-xl text-slate-700 animate-slideInUp delay-200">Secure and fast checkout process.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* LEFT: Product Summary Card */}
             <div className="lg:col-span-1 animate-slideInUp delay-300">
-              <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden sticky top-24">
-                <div className="p-6 bg-gray-50 border-b border-gray-100 flex justify-center">
+              <div className="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden sticky top-24">
+                <div className="p-6 bg-slate-50 border-b border-slate-100 flex justify-center">
                   <img
                     src={image}
                     alt={title}
@@ -97,18 +97,18 @@ const Order = () => {
                 </div>
                 <div className="p-6 space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900">
+                    <h3 className="text-lg font-bold text-slate-900">
                       {title}
                     </h3>
-                    <p className="text-2xl font-bold text-cyan-600 mt-1">
+                    <p className="text-2xl font-bold text-emerald-600 mt-1">
                       ${price}
                     </p>
                   </div>
-                  <p className="text-sm text-gray-500 leading-relaxed">
+                  <p className="text-sm text-slate-500 leading-relaxed">
                     {description}
                   </p>
-                  <div className="border-t border-gray-100 pt-4">
-                    <div className="flex justify-between text-sm font-medium text-gray-900">
+                  <div className="border-t border-slate-100 pt-4">
+                    <div className="flex justify-between text-sm font-medium text-slate-900">
                       <span>Total</span>
                       <span>${price}</span>
                     </div>
@@ -119,9 +119,9 @@ const Order = () => {
 
             {/* RIGHT: Shipping Form */}
             <div className="lg:col-span-2 animate-slideInUp delay-400">
-              <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border border-gray-100">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
-                  <MapPin className="w-6 h-6 mr-2 text-cyan-600" />
+              <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border border-slate-100">
+                <h2 className="text-2xl font-semibold text-slate-900 mb-6 flex items-center">
+                  <MapPin className="w-6 h-6 mr-2 text-emerald-600" />
                   Shipping Details
                 </h2>
 
@@ -131,7 +131,7 @@ const Order = () => {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-sm font-medium text-gray-700 mb-1"
+                      className="block text-sm font-medium text-slate-700 mb-1"
                     >
                       Full Name
                     </label>
@@ -141,7 +141,7 @@ const Order = () => {
                       required
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="block w-full rounded-lg border-gray-300 border px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm transition shadow-sm outline-none"
+                      className="block w-full rounded-lg border-slate-300 border px-4 py-3 text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm transition shadow-sm outline-none"
                     />
                   </div>
 
@@ -150,7 +150,7 @@ const Order = () => {
                     <div>
                       <label
                         htmlFor="address"
-                        className="block text-sm font-medium text-gray-700 mb-1"
+                        className="block text-sm font-medium text-slate-700 mb-1"
                       >
                         Address
                       </label>
@@ -161,13 +161,13 @@ const Order = () => {
                         required
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
-                        className="block w-full rounded-lg border-gray-300 border px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm transition shadow-sm outline-none"
+                        className="block w-full rounded-lg border-slate-300 border px-4 py-3 text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm transition shadow-sm outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="address_url"
-                        className="block text-sm font-medium text-gray-700 mb-1"
+                        className="block text-sm font-medium text-slate-700 mb-1"
                       >
                         Address URL (Google Maps)
                       </label>
@@ -178,14 +178,14 @@ const Order = () => {
                         required
                         value={address_url}
                         onChange={(e) => setAddressUrl(e.target.value)}
-                        className="block w-full rounded-lg border-gray-300 border px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm transition shadow-sm outline-none"
+                        className="block w-full rounded-lg border-slate-300 border px-4 py-3 text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm transition shadow-sm outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact"
-                        className="block text-sm font-medium text-gray-700 mb-1"
+                        className="block text-sm font-medium text-slate-700 mb-1"
                       >
                         Contact Number
                       </label>
@@ -196,7 +196,7 @@ const Order = () => {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="block w-full rounded-lg border-gray-300 border px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm transition shadow-sm outline-none"
+                        className="block w-full rounded-lg border-slate-300 border px-4 py-3 text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm transition shadow-sm outline-none"
                       />
                     </div>
                   </div>
@@ -208,15 +208,15 @@ const Order = () => {
                       disabled={loading}
                       className={`w-full flex justify-center py-4 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white transition-all transform ${
                         loading
-                          ? "bg-cyan-400 cursor-not-allowed"
-                          : "bg-cyan-600 hover:bg-cyan-700 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
+                          ? "bg-emerald-400 cursor-not-allowed"
+                          : "bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
                       }`}
                     >
                       {loading
                         ? "Processing Order..."
                         : `Confirm & Pay $${price}`}
                     </button>
-                    <p className="mt-4 text-center text-xs text-gray-400">
+                    <p className="mt-4 text-center text-xs text-slate-400">
                       Payments are secure and encrypted.
                     </p>
                   </div>

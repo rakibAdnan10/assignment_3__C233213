@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #ffffff;
+  --color-background: #f8fafc; /* slate-50 */
   --color-foreground: #0f172a; /* slate-900 */
 
   --color-card: #ffffff;
@@ -10,24 +10,24 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #0f172a;
 
-  --color-primary: #06b6d4; /* cyan-500 */
+  --color-primary: #059669; /* emerald-600 */
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #e0f7fa; /* cyan-50 */
-  --color-secondary-foreground: #0e7490; /* cyan-700 */
+  --color-secondary: #d1fae5; /* emerald-100 */
+  --color-secondary-foreground: #065f46; /* emerald-800 */
 
   --color-muted: #f1f5f9; /* slate-100 */
   --color-muted-foreground: #64748b; /* slate-500 */
 
-  --color-accent: #e0f7fa; /* cyan-50 */
-  --color-accent-foreground: #0e7490; /* cyan-700 */
+  --color-accent: #d1fae5; /* emerald-100 */
+  --color-accent-foreground: #065f46; /* emerald-800 */
 
   --color-destructive: #ef4444; /* red-500 */
   --color-destructive-foreground: #fafafa;
 
   --color-border: #e2e8f0; /* slate-200 */
   --color-input: #e2e8f0; /* slate-200 */
-  --color-ring: #06b6d4; /* cyan-500 */
+  --color-ring: #059669; /* emerald-600 */
 
   --radius: 0.75rem; /* Slightly more rounded */
 }
