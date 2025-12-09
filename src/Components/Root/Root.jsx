@@ -44,7 +44,7 @@ const Root = () => {
             <div className="hidden lg:flex justify-center animate-slideInUp delay-400">
               <div className="relative w-full max-w-md aspect-square bg-emerald-200 rounded-3xl shadow-2xl overflow-hidden flex items-center justify-center">
                 <img
-                  src="https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._.UY_t.png"
+                  src="https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png"
                   alt="Hero Image"
                   className="object-contain w-full h-full"
                 />
