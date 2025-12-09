@@ -5,11 +5,12 @@ import { onAuthStateChanged } from "firebase/auth";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import Navigation from "../Navigation/Navigation";
 import Footer from "../../Footer/Footer";
+import { MapPin, Phone, User } from 'lucide-react'; // Importing Lucide icons
 
 const Order = () => {
   const navigate = useNavigate();
 
-  // 1. Get Product Data (Corrected 'id')
+  // 1. Get Product Data
   const product = useLoaderData();
   const { id, title, price, image, description } = product;
 
@@ -44,7 +45,7 @@ const Order = () => {
     try {
       const orderData = {
         orderId: `ORD-${Math.floor(Math.random() * 100000)}`,
-        productId: id, // <--- FIXED: Uses 'id' now
+        productId: id,
         productTitle: title,
         productImage: image,
         price: price,
@@ -74,19 +75,19 @@ const Order = () => {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 font-sans text-gray-900">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-10 text-center">
-            <h1 className="text-3xl font-extrabold text-slate-900">
+          <div className="mb-10 text-center animate-fadeIn">
+            <h1 className="text-4xl font-extrabold text-slate-900 sm:text-5xl mb-4 animate-slideInUp delay-100">
               Complete Your Order
             </h1>
-            <p className="mt-2 text-slate-600">Secure checkout</p>
+            <p className="mt-2 text-xl text-slate-700 animate-slideInUp delay-200">Secure and fast checkout process.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* LEFT: Product Summary Card */}
-            <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden sticky top-24">
+            <div className="lg:col-span-1 animate-slideInUp delay-300">
+              <div className="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden sticky top-24">
                 <div className="p-6 bg-slate-50 border-b border-slate-100 flex justify-center">
                   <img
                     src={image}
@@ -117,28 +118,10 @@ const Order = () => {
             </div>
 
             {/* RIGHT: Shipping Form */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 animate-slideInUp delay-400">
               <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border border-slate-100">
-                <h2 className="text-xl font-semibold text-slate-900 mb-6 flex items-center">
-                  <svg
-                    className="w-5 h-5 mr-2 text-indigo-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
+                <h2 className="text-2xl font-semibold text-slate-900 mb-6 flex items-center">
+                  <MapPin className="w-6 h-6 mr-2 text-indigo-600" />
                   Shipping Details
                 </h2>
 
@@ -244,7 +227,7 @@ const Order = () => {
           </div>
         </div>
       </div>
-       <Footer />
+      <Footer />
     </>
   );
 };

@@ -12,6 +12,7 @@ import {
 import { onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 import Footer from "../../Footer/Footer";
+import { Package, User, Phone, Mail, MapPin, Clock, DollarSign, Loader2 } from 'lucide-react'; // Importing Lucide icons
 
 const AdminOrders = () => {
   const navigate = useNavigate();
@@ -37,13 +38,10 @@ const AdminOrders = () => {
     });
     return () => unsubscribe();
   }, [navigate]);
-const [showMap, setShowMap] = useState(false);
-
 
   // Fetch Orders
   const fetchOrders = async () => {
     try {
-      
       const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
       const querySnapshot = await getDocs(q);
 
@@ -105,7 +103,6 @@ const [showMap, setShowMap] = useState(false);
           order.docId === orderDocId ? { ...order, status: newStatus } : order
         )
       );
-      
     } catch (err) {
       console.error("Error updating status:", err);
       alert("Failed to update status.");
@@ -140,6 +137,7 @@ const [showMap, setShowMap] = useState(false);
             <p className="text-slate-500">Verifying Admin Access...</p>
           </div>
         </div>
+        <Footer />
       </>
     );
   }
@@ -152,6 +150,7 @@ const [showMap, setShowMap] = useState(false);
         <div className="min-h-screen flex items-center justify-center bg-slate-50">
           <p className="text-red-500 font-bold">{error}</p>
         </div>
+        <Footer />
       </>
     );
   }
@@ -160,24 +159,25 @@ const [showMap, setShowMap] = useState(false);
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-slate-50 p-6 sm:p-10">
-        <div className="max-w-6xl mx-auto mb-8 flex justify-between items-center">
+      <div className="min-h-screen bg-slate-50 p-6 sm:p-10 font-sans text-gray-900">
+        <div className="max-w-6xl mx-auto mb-8 flex flex-col sm:flex-row justify-between items-center animate-fadeIn">
           <div>
-            <h1 className="text-3xl font-bold text-slate-800">
+            <h1 className="text-4xl font-bold text-slate-800 mb-1">
               Admin Dashboard
             </h1>
-            <p className="text-slate-500">Welcome back, Admin.</p>
+            <p className="text-slate-500 text-lg">Welcome back, Admin.</p>
           </div>
-          <div className="bg-indigo-600 text-white px-4 py-2 rounded-lg font-bold">
+          <div className="bg-indigo-600 text-white px-5 py-2 rounded-lg font-bold text-lg mt-4 sm:mt-0">
             {orders.length} Orders
           </div>
         </div>
 
         <div className="max-w-6xl mx-auto grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {orders.map((order) => (
+          {orders.map((order, index) => (
             <div
               key={order.docId}
-              className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col"
+              className={`bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden flex flex-col animate-slideInUp`}
+              style={{ animationDelay: `${100 + index * 100}ms` }}
             >
               {/* Header */}
               <div className="p-5 border-b border-slate-100 flex justify-between items-start bg-slate-50/50">
@@ -198,7 +198,7 @@ const [showMap, setShowMap] = useState(false);
                       handleStatusChange(order.docId, e.target.value)
                     }
                     disabled={updatingId === order.docId}
-                    className={`appearance-none px-2.5 py-1 rounded-full text-xs font-bold border cursor-pointer ${getStatusColor(
+                    className={`appearance-none px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${getStatusColor(
                       order.status
                     )}`}
                   >
@@ -211,94 +211,84 @@ const [showMap, setShowMap] = useState(false);
 
                   {updatingId === order.docId && (
                     <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-70 rounded-full">
-                      <div className="w-3 h-3 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                      <Loader2 className="w-4 h-4 text-indigo-500 animate-spin" />
                     </div>
                   )}
                 </div>
               </div>
 
+              {/* Product Image & Title */}
+              <div className="p-5 border-b border-slate-100 flex items-center gap-4">
+                <img
+                  src={order.items[0]?.image}
+                  alt={order.items[0]?.productTitle}
+                  className="w-16 h-16 object-contain rounded-lg border border-slate-200 p-1 bg-white"
+                />
+                <p className="font-semibold text-slate-800">
+                  {order.items[0]?.productTitle || "Product Not Found"}
+                </p>
+              </div>
+
               {/* Customer Section */}
-              <div className="p-5 space-y-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-                {/* Header */}
+              <div className="p-5 space-y-4 bg-white">
                 <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  <User className="w-5 h-5 text-indigo-500" />
                   Customer Information
                 </h3>
 
-                {/* Customer Info */}
-                <div className="flex items-start gap-4">
-                  {/* Avatar */}
-                  <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-base">
-                    {order.customerName?.charAt(0) || "U"}
-                  </div>
-
-                  {/* Text Info */}
-                  <div className="space-y-1">
-                    <p className="text-base font-bold text-slate-800">
+                <div className="space-y-2 text-sm text-slate-600">
+                  <div className="flex items-center gap-2">
+                    <User className="w-4 h-4 text-indigo-500" />
+                    <span className="font-medium">
                       {order.customerName || "Unknown User"}
-                    </p>
-
-                    {/* Phone */}
-                    <div className="flex items-center gap-2 text-sm text-slate-600">
-                      <span className="text-indigo-500">📞</span>
-                      <span className="font-medium">
-                        {order.phone || "No phone provided"}
-                      </span>
-                    </div>
-
-                    {/* Email */}
-                    <div className="flex items-center gap-2 text-sm text-slate-600">
-                      <span className="text-indigo-500">📧</span>
-                      <span>{order.email || "No email"}</span>
-                    </div>
-
-                    {/* Customer Number */}
-                    <div className="flex items-center gap-2 text-sm text-slate-600">
-                      <span className="text-indigo-500">🆔</span>
-                      <span className="font-medium">
-                        Customer Number: {order.customerNumber || "N/A"}
-                      </span>
-                    </div>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Phone className="w-4 h-4 text-indigo-500" />
+                    <span className="font-medium">
+                      {order.phone || "No phone provided"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-indigo-500" />
+                    <span>{order.email || "No email"}</span>
                   </div>
                 </div>
 
                 {/* Address Section */}
                 <div className="text-sm text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="flex items-start gap-2">
-                    <span className="text-indigo-500 text-lg">📍</span>
+                    <MapPin className="w-4 h-4 text-indigo-500 mt-1" />
                     <span>{order.address || "No address provided"}</span>
                   </div>
-                </div>
-                {/* Address URL Section */}
-                <div className="text-sm text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
-                  <div className="flex items-start gap-2">
-                    <span className="text-indigo-500 text-lg">🗺️</span>
-
-                    {order.address_url &&
-                    order.address_url.startsWith("http") ? (
-                      <a
-                        href={order.address_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-indigo-600 underline font-medium hover:text-indigo-800 transition"
-                      >
-                        View on Map
-                      </a>
-                    ) : (
-                      <span>{order.address_url || "No map link provided"}</span>
-                    )}
-                  </div>
+                  {order.address_url &&
+                  order.address_url.startsWith("http") ? (
+                    <a
+                      href={order.address_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-indigo-600 underline font-medium hover:text-indigo-800 transition text-xs ml-6"
+                    >
+                      View on Map
+                    </a>
+                  ) : (
+                    <span className="text-xs ml-6">
+                      {order.address_url || "No map link provided"}
+                    </span>
+                  )}
                 </div>
               </div>
 
               {/* Footer */}
               <div className="mt-auto bg-slate-50 p-5 border-t border-slate-100 flex justify-between items-center">
-                <div className="text-xs text-slate-400">
+                <div className="flex items-center gap-2 text-xs text-slate-400">
+                  <Clock className="w-3 h-3" />
                   {new Date(order.date).toLocaleDateString()}
                 </div>
 
-                <div className="text-lg font-bold text-slate-800">
-                  ${order.total.toFixed(2)}
+                <div className="flex items-center gap-1 text-lg font-bold text-slate-800">
+                  <DollarSign className="w-5 h-5 text-green-600" />
+                  {order.total.toFixed(2)}
                 </div>
               </div>
             </div>

@@ -4,6 +4,7 @@ import { auth } from "../firebase/firebase.int";
 import { useNavigate } from "react-router-dom";
 import Navigation from "../Navigation/Navigation";
 import Footer from "../../Footer/Footer";
+import { User, Mail, Phone, MapPin, Camera, Save, LogOut, X } from 'lucide-react'; // Importing Lucide icons
 
 const EditProfile = () => {
   const navigate = useNavigate();
@@ -65,11 +66,11 @@ const EditProfile = () => {
     <>
       <Navigation />
 
-      <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 flex justify-center items-start">
-        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+      <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 flex justify-center items-start font-sans text-gray-900">
+        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden animate-fadeIn">
           {/* --- Header --- */}
           <div className="bg-white border-b border-slate-100 px-8 py-6">
-            <h2 className="text-2xl font-bold text-slate-800">
+            <h2 className="text-3xl font-bold text-slate-800 mb-1">
               Edit Personal Details
             </h2>
             <p className="text-slate-500 text-sm mt-1">
@@ -77,24 +78,27 @@ const EditProfile = () => {
             </p>
           </div>
 
-          <div className="p-8 space-y-6">
+          <div className="p-8 space-y-8">
             {/* --- Avatar Section --- */}
             <div className="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-100">
-              <div className="shrink-0">
+              <div className="shrink-0 relative">
                 {photoURL ? (
                   <img
                     src={photoURL}
                     alt="Preview"
-                    className="h-24 w-24 object-cover rounded-full border-4 border-slate-50 shadow-sm"
+                    className="h-28 w-28 object-cover rounded-full border-4 border-indigo-100 shadow-sm"
                     onError={(e) => {
                       e.target.src = "https://via.placeholder.com/150?text=Err";
                     }} // Fallback if link is broken
                   />
                 ) : (
-                  <div className="h-24 w-24 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-3xl font-bold border-4 border-slate-50">
+                  <div className="h-28 w-28 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-4xl font-bold border-4 border-indigo-100">
                     {name ? name.charAt(0).toUpperCase() : "U"}
                   </div>
                 )}
+                <div className="absolute bottom-0 right-0 bg-indigo-600 text-white rounded-full p-2 shadow-md">
+                  <Camera className="w-4 h-4" />
+                </div>
               </div>
 
               <div className="w-full">
@@ -123,12 +127,15 @@ const EditProfile = () => {
                 <label className="block text-sm font-semibold text-slate-700 mb-1">
                   Full Name
                 </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-2 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                  <input
+                    type="text"
+                    className="w-full px-4 pl-10 py-2 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
               </div>
 
               {/* Email (Read Only) */}
@@ -140,15 +147,13 @@ const EditProfile = () => {
                   </span>
                 </label>
                 <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                   <input
                     type="email"
-                    className="w-full px-4 py-2 bg-slate-100 border border-slate-200 rounded-lg text-slate-500 cursor-not-allowed focus:outline-none"
+                    className="w-full px-4 pl-10 py-2 bg-slate-100 border border-slate-200 rounded-lg text-slate-500 cursor-not-allowed focus:outline-none"
                     value={user.email}
                     readOnly
                   />
-                  <span className="absolute right-3 top-2.5 text-slate-400">
-                    🔒
-                  </span>
                 </div>
               </div>
 
@@ -157,13 +162,16 @@ const EditProfile = () => {
                 <label className="block text-sm font-semibold text-slate-700 mb-1">
                   Phone Number
                 </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-2 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                  value={phoneNumber}
-                  placeholder="+1 (555) 000-0000"
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                />
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                  <input
+                    type="text"
+                    className="w-full px-4 pl-10 py-2 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                    value={phoneNumber}
+                    placeholder="+1 (555) 000-0000"
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                  />
+                </div>
               </div>
 
               {/* Address (UI Only per original code) */}
@@ -171,11 +179,14 @@ const EditProfile = () => {
                 <label className="block text-sm font-semibold text-slate-700 mb-1">
                   Address
                 </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-2 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-                  placeholder="Enter your address"
-                />
+                <div className="relative">
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                  <input
+                    type="text"
+                    className="w-full px-4 pl-10 py-2 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                    placeholder="Enter your address"
+                  />
+                </div>
               </div>
             </div>
 
@@ -184,23 +195,26 @@ const EditProfile = () => {
               {/* Logout - Visual separation */}
               <button
                 onClick={logout}
-                className="text-sm text-red-500 hover:text-red-700 font-medium px-4 py-2 transition text-center sm:text-left"
+                className="inline-flex items-center justify-center text-sm text-red-500 hover:text-red-700 font-medium px-4 py-2 transition text-center sm:text-left"
               >
+                <LogOut className="w-4 h-4 mr-2" />
                 Sign out of account
               </button>
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={() => navigate("/dashboard")}
-                  className="px-6 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition shadow-sm"
+                  className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition shadow-sm"
                 >
+                  <X className="w-4 h-4 mr-2" />
                   Cancel
                 </button>
 
                 <button
                   onClick={saveProfile}
-                  className="px-6 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-100 transition shadow-sm"
+                  className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-100 transition shadow-sm"
                 >
+                  <Save className="w-4 h-4 mr-2" />
                   Save Changes
                 </button>
               </div>
@@ -208,7 +222,7 @@ const EditProfile = () => {
           </div>
         </div>
       </div>
-       <Footer />
+      <Footer />
     </>
   );
 };
