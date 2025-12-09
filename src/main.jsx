@@ -23,6 +23,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    loader: () => fetch("https://fakestoreapi.com/products?limit=4"), // Fetch 4 products for the root page
   },
   {
     path: "/about",
