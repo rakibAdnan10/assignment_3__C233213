@@ -7,7 +7,7 @@ export default function Footer() {
         {/* --- Brand --- */}
         <div>
           <Link to="/" className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-cyan-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">S</span>
             </div>
             <span className="text-2xl font-bold text-white tracking-tight">
@@ -88,9 +88,9 @@ export default function Footer() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="w-full px-4 py-3 bg-gray-800 text-sm text-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full px-4 py-3 bg-gray-800 text-sm text-gray-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
             />
-            <button className="px-4 bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+            <button className="px-4 bg-cyan-600 text-white text-sm font-medium hover:bg-cyan-700 transition-colors">
               Join
             </button>
           </div>
